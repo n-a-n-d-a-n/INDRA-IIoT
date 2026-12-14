@@ -1,0 +1,48 @@
+# ==============================================================================
+# INDRA-IIoT — Cross-Platform Git Attributes
+# ==============================================================================
+
+# Default text handling
+* text=auto
+
+# Source code, configs, docs, and data schemas (LF)
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.sh text eol=lf
+*.ipynb text eol=lf
+Dockerfile text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+.gitkeep text eol=lf
+
+# Windows scripts (CRLF)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary formats (prevent line-ending corruption)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.parquet binary
+*.joblib binary
+*.pt binary
+*.pth binary
+*.pkl binary
+*.npy binary
+*.npz binary
+*.xlsx binary
+*.xls binary

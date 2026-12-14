@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INDRA-IIoT — Team Contributions</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-app:        #1e1e2e;
+      --bg-sidebar:    #181825;
+      --bg-titlebar:   #11111b;
+      --bg-tab-active: #1e1e2e;
+      --bg-tab:        #181825;
+      --bg-editor:     #1e1e2e;
+      --bg-terminal:   #11111b;
+      --bg-statusbar:  #313244;
+      --bg-hover:      #313244;
+      --bg-selected:   #45475a;
+
+      --txt-primary:   #cdd6f4;
+      --txt-secondary: #a6adc8;
+      --txt-muted:     #585b70;
+      --txt-accent:    #89b4fa;
+
+      --border:        #313244;
+
+      --m1: #cba6f7;   /* Member 1 — purple  */
+      --m2: #89dceb;   /* Member 2 — cyan    */
+      --m3: #a6e3a1;   /* Member 3 — green   */
+      --m4: #f9e2af;   /* Member 4 — yellow  */
+      --m5: #fab387;   /* Member 5 — peach   */
+
+      --keyword:  #cba6f7;
+      --string:   #a6e3a1;
+      --comment:  #585b70;
+      --fn:       #89b4fa;
+      --class:    #f9e2af;
+      --number:   #fab387;
+      --type:     #89dceb;
+      --op:       #cdd6f4;
+    }
+
+    html, body { height: 100%; overflow: hidden; font-family: 'Inter', sans-serif; background: var(--bg-app); color: var(--txt-primary); font-size: 13px; }
+
+    /* ── TITLE BAR ─────────────────────────────────────────── */
+    .titlebar {
+      height: 32px; background: var(--bg-titlebar);
+      display: flex; align-items: center; padding: 0 12px; gap: 10px;
+      border-bottom: 1px solid var(--border); user-select: none;
+    }
+    .titlebar .dots { display: flex; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-r { background: #f38ba8; }
+    .dot-y { background: #f9e2af; }
+    .dot-g { background: #a6e3a1; }
+    .titlebar-title {
+      flex: 1; text-align: center; color: var(--txt-secondary);
+      font-size: 12px; letter-spacing: 0.4px;
+    }
+    .titlebar-menu { display: flex; gap: 20px; color: var(--txt-secondary); font-size: 12px; }
+    .titlebar-menu span { cursor: pointer; padding: 2px 4px; border-radius: 3px; }
+    .titlebar-menu span:hover { background: var(--bg-hover); color: var(--txt-primary); }
+
+    /* ── LAYOUT ────────────────────────────────────────────── */
+    .app { display: flex; height: calc(100vh - 32px); }
+
+    /* ── ACTIVITY BAR ──────────────────────────────────────── */
+    .activitybar {
+      width: 48px; background: var(--bg-titlebar);
+      display: flex; flex-direction: column; align-items: center;
+      padding: 8px 0; gap: 4px; border-right: 1px solid var(--border);
+    }
+    .act-icon {
+      width: 36px; height: 36px; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--txt-muted); font-size: 18px;
+      transition: all 0.15s;
+    }
+    .act-icon:hover, .act-icon.active { color: var(--txt-primary); background: var(--bg-hover); }
+    .act-icon.active { border-left: 2px solid var(--txt-accent); border-radius: 0 6px 6px 0; }
+
+    /* ── SIDEBAR ───────────────────────────────────────────── */
+    .sidebar {
+      width: 260px; background: var(--bg-sidebar);
+      display: flex; flex-direction: column;
+      border-right: 1px solid var(--border); overflow: hidden;
+    }
+    .sidebar-header {
+      padding: 10px 14px 6px; font-size: 11px; font-weight: 600;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--txt-secondary); border-bottom: 1px solid var(--border);
+    }
+    .sidebar-body { overflow-y: auto; flex: 1; padding: 4px 0; }
+    .sidebar-body::-webkit-scrollbar { width: 4px; }
+    .sidebar-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .tree-section { margin-bottom: 2px; }
+    .tree-folder {
+      padding: 3px 8px 3px 12px;
+      display: flex; align-items: center; gap: 6px;
+      cursor: pointer; color: var(--txt-secondary);
+      font-size: 12px; font-weight: 500;
+      transition: background 0.1s;
+    }
+    .tree-folder:hover { background: var(--bg-hover); }
+    .tree-folder.open { color: var(--txt-primary); }
+    .tree-folder .arrow { font-size: 9px; width: 10px; transition: transform 0.2s; }
+    .tree-folder.open .arrow { transform: rotate(90deg); }
+    .folder-icon { font-size: 14px; }
+
+    .tree-children { display: none; padding-left: 0; }
+    .tree-section.open > .tree-children { display: block; }
+
+    .tree-file {
+      padding: 2px 8px 2px 32px;
+      display: flex; align-items: center; gap: 7px;
+      cursor: pointer; color: var(--txt-secondary);
+      font-size: 12px; transition: all 0.1s;
+      border-left: 2px solid transparent;
+    }
+    .tree-file:hover { background: var(--bg-hover); color: var(--txt-primary); }
+    .tree-file.active { background: var(--bg-selected); color: var(--txt-primary); }
+    .member-dot {
+      width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+    }
+    .m1 { background: var(--m1); }
+    .m2 { background: var(--m2); }
+    .m3 { background: var(--m3); }
+    .m4 { background: var(--m4); }
+    .m5 { background: var(--m5); }
+
+    .file-icon { font-size: 13px; }
+
+    /* ── MAIN ──────────────────────────────────────────────── */
+    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* ── TABS ──────────────────────────────────────────────── */
+    .tabs {
+      height: 35px; background: var(--bg-titlebar);
+      display: flex; align-items: flex-end;
+      border-bottom: 1px solid var(--border); overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .tabs::-webkit-scrollbar { height: 2px; }
+    .tab {
+      height: 34px; padding: 0 14px;
+      display: flex; align-items: center; gap: 7px;
+      cursor: pointer; font-size: 12px; color: var(--txt-secondary);
+      background: var(--bg-tab); border-right: 1px solid var(--border);
+      white-space: nowrap; min-width: 120px;
+      border-top: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .tab:hover { color: var(--txt-primary); background: var(--bg-hover); }
+    .tab.active { background: var(--bg-tab-active); color: var(--txt-primary); }
+    .tab-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .tab-close { margin-left: auto; font-size: 14px; color: var(--txt-muted); padding: 0 2px; border-radius: 3px; }
+    .tab-close:hover { color: var(--txt-primary); background: var(--bg-hover); }
+
+    /* ── BREADCRUMB ────────────────────────────────────────── */
+    .breadcrumb {
+      padding: 4px 16px; font-size: 11px; color: var(--txt-muted);
+      display: flex; align-items: center; gap: 4px;
+      border-bottom: 1px solid var(--border); background: var(--bg-editor);
+    }
+    .breadcrumb span { cursor: pointer; }
+    .breadcrumb span:hover { color: var(--txt-primary); }
+    .breadcrumb .sep { color: var(--txt-muted); }
+
+    /* ── EDITOR ────────────────────────────────────────────── */
+    .editor-body { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+    .editor-panels { flex: 1; display: flex; overflow: hidden; }
+
+    .editor-area {
+      flex: 1; display: flex; overflow: hidden;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .line-numbers {
+      width: 52px; padding: 12px 0; text-align: right;
+      color: var(--txt-muted); font-size: 12px; line-height: 1.7;
+      background: var(--bg-editor); user-select: none;
+      border-right: 1px solid var(--border); flex-shrink: 0;
+    }
+    .line-numbers div { padding-right: 12px; }
+
+    .code-content {
+      flex: 1; padding: 12px 0 12px 16px; overflow-y: auto;
+      font-size: 12.5px; line-height: 1.7; background: var(--bg-editor);
+    }
+    .code-content::-webkit-scrollbar { width: 6px; }
+    .code-content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    .code-line { white-space: pre; display: flex; align-items: center; min-height: 21px; }
+    .code-line:hover { background: rgba(255,255,255,0.03); }
+    .code-line.highlighted { background: rgba(137,180,250,0.08); border-left: 2px solid var(--txt-accent); }
+
+    /* syntax */
+    .kw { color: var(--keyword); font-weight: 500; }
+    .str { color: var(--string); }
+    .cmt { color: var(--comment); font-style: italic; }
+    .fn { color: var(--fn); }
+    .cls { color: var(--class); }
+    .num { color: var(--number); }
+    .tp { color: var(--type); }
+    .op { color: var(--op); }
+    .mb1 { color: var(--m1); font-weight: 600; }
+    .mb2 { color: var(--m2); font-weight: 600; }
+    .mb3 { color: var(--m3); font-weight: 600; }
+    .mb4 { color: var(--m4); font-weight: 600; }
+    .mb5 { color: var(--m5); font-weight: 600; }
+
+    /* member bar inline */
+    .badge {
+      display: inline-block; padding: 1px 7px; border-radius: 10px;
+      font-size: 10px; font-weight: 600; margin-left: 8px;
+      font-family: 'Inter', sans-serif; letter-spacing: 0.3px;
+      vertical-align: middle;
+    }
+    .badge.m1 { background: rgba(203,166,247,0.15); color: var(--m1); border: 1px solid rgba(203,166,247,0.3); }
+    .badge.m2 { background: rgba(137,220,235,0.15); color: var(--m2); border: 1px solid rgba(137,220,235,0.3); }
+    .badge.m3 { background: rgba(166,227,161,0.15); color: var(--m3); border: 1px solid rgba(166,227,161,0.3); }
+    .badge.m4 { background: rgba(249,226,175,0.15); color: var(--m4); border: 1px solid rgba(249,226,175,0.3); }
+    .badge.m5 { background: rgba(250,179,135,0.15); color: var(--m5); border: 1px solid rgba(250,179,135,0.3); }
+
+    /* ── RIGHT PANEL ───────────────────────────────────────── */
+    .right-panel {
+      width: 260px; background: var(--bg-sidebar);
+      border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .panel-header {
+      padding: 10px 14px; font-size: 11px; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--txt-secondary); border-bottom: 1px solid var(--border);
+    }
+    .member-cards { padding: 10px 8px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+    .member-cards::-webkit-scrollbar { width: 4px; }
+    .member-cards::-webkit-scrollbar-thumb { background: var(--border); }
+    .member-card {
+      border-radius: 8px; padding: 10px 12px; cursor: pointer;
+      border: 1px solid transparent; transition: all 0.2s;
+    }
+    .member-card:hover { filter: brightness(1.1); }
+    .member-card.m1 { background: rgba(203,166,247,0.08); border-color: rgba(203,166,247,0.2); }
+    .member-card.m2 { background: rgba(137,220,235,0.08); border-color: rgba(137,220,235,0.2); }
+    .member-card.m3 { background: rgba(166,227,161,0.08); border-color: rgba(166,227,161,0.2); }
+    .member-card.m4 { background: rgba(249,226,175,0.08); border-color: rgba(249,226,175,0.2); }
+    .member-card.m5 { background: rgba(250,179,135,0.08); border-color: rgba(250,179,135,0.2); }
+    .member-card-name { font-weight: 600; font-size: 12px; margin-bottom: 2px; }
+    .member-card.m1 .member-card-name { color: var(--m1); }
+    .member-card.m2 .member-card-name { color: var(--m2); }
+    .member-card.m3 .member-card-name { color: var(--m3); }
+    .member-card.m4 .member-card-name { color: var(--m4); }
+    .member-card.m5 .member-card-name { color: var(--m5); }
+    .member-card-role { font-size: 10.5px; color: var(--txt-secondary); margin-bottom: 6px; }
+    .member-card-files { font-size: 10px; color: var(--txt-muted); font-family: 'JetBrains Mono', monospace; }
+    .member-card-files div { margin-bottom: 1px; }
+
+    /* ── TERMINAL ──────────────────────────────────────────── */
+    .terminal-panel {
+      height: 130px; background: var(--bg-terminal);
+      border-top: 1px solid var(--border); flex-shrink: 0;
+    }
+    .terminal-tabs {
+      display: flex; border-bottom: 1px solid var(--border);
+      padding: 0 8px;
+    }
+    .terminal-tab {
+      padding: 4px 12px; font-size: 11px; color: var(--txt-muted);
+      cursor: pointer; border-bottom: 2px solid transparent;
+    }
+    .terminal-tab.active { color: var(--txt-primary); border-bottom-color: var(--txt-accent); }
+    .terminal-body {
+      padding: 8px 14px; font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px; color: var(--txt-secondary); overflow-y: auto; height: calc(100% - 28px);
+    }
+    .terminal-body::-webkit-scrollbar { width: 4px; }
+    .t-prompt { color: var(--m3); }
+    .t-path { color: var(--m2); }
+    .t-cmd { color: var(--txt-primary); }
+    .t-ok { color: var(--m3); }
+    .t-info { color: var(--txt-muted); }
+    .t-cursor { display: inline-block; width: 8px; height: 14px; background: var(--txt-accent); animation: blink 1s infinite; vertical-align: text-bottom; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ── STATUS BAR ────────────────────────────────────────── */
+    .statusbar {
+      height: 22px; background: var(--bg-statusbar);
+      display: flex; align-items: center; padding: 0 10px; gap: 14px;
+      font-size: 11px; color: var(--txt-secondary);
+    }
+    .status-item { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+    .status-item:hover { color: var(--txt-primary); }
+    .status-branch { color: var(--m3); font-weight: 500; }
+    .status-right { margin-left: auto; display: flex; gap: 14px; }
+    .status-lang { color: var(--m2); }
+
+    /* ── MINIMAP ───────────────────────────────────────────── */
+    .minimap {
+      width: 72px; background: var(--bg-editor);
+      border-left: 1px solid var(--border); overflow: hidden;
+      opacity: 0.6;
+    }
+    .minimap-bar { width: 100%; padding: 4px 6px; }
+    .mini-line { height: 2px; margin: 1.5px 0; border-radius: 1px; background: var(--txt-muted); opacity: 0.3; }
+    .mini-line.m1c { background: var(--m1); opacity: 0.6; }
+    .mini-line.m2c { background: var(--m2); opacity: 0.6; }
+    .mini-line.m3c { background: var(--m3); opacity: 0.6; }
+    .mini-line.m4c { background: var(--m4); opacity: 0.6; }
+    .mini-line.m5c { background: var(--m5); opacity: 0.6; }
+  </style>
+</head>
+<body>
+
+<!-- TITLE BAR -->
+<div class="titlebar">
+  <div class="dots">
+    <div class="dot dot-r"></div>
+    <div class="dot dot-y"></div>
+    <div class="dot dot-g"></div>
+  </div>
+  <div class="titlebar-menu">
+    <span>File</span><span>Edit</span><span>View</span><span>Run</span><span>Terminal</span><span>Help</span>
+  </div>
+  <div class="titlebar-title">INDRA-IIoT — Team Contributions — Visual Studio Code</div>
+</div>
+
+<div class="app">
+
+  <!-- ACTIVITY BAR -->
+  <div class="activitybar">
+    <div class="act-icon active" title="Explorer">📁</div>
+    <div class="act-icon" title="Search">🔍</div>
+    <div class="act-icon" title="Source Control">🌿</div>
+    <div class="act-icon" title="Run & Debug">▶️</div>
+    <div class="act-icon" title="Extensions">🧩</div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">Explorer — INDRA-IIoT</div>
+    <div class="sidebar-body" id="fileTree">
+
+      <!-- src/ -->
+      <div class="tree-section open" id="src-section">
+        <div class="tree-folder open" onclick="toggle('src-section')">
+          <span class="arrow">▶</span>
+          <span class="folder-icon">📂</span> src
+        </div>
+        <div class="tree-children">
+
+          <div class="tree-section open" id="data-section">
+            <div class="tree-folder open" onclick="toggle('data-section')" style="padding-left:24px">
+              <span class="arrow">▶</span>
+              <span class="folder-icon">📂</span> data
+            </div>
+            <div class="tree-children">
+              <div class="tree-section open" id="gen-section">
+                <div class="tree-folder open" onclick="toggle('gen-section')" style="padding-left:38px">
+                  <span class="arrow">▶</span>
+                  <span class="folder-icon">📂</span> generator
+                </div>
+                <div class="tree-children">
+                  <div class="tree-file active" onclick="showFile('process_simulator')" style="padding-left:58px">
+                    <div class="member-dot m1"></div><span class="file-icon">🐍</span> process_simulator.py
+                  </div>
+                  <div class="tree-file" onclick="showFile('anomalies')" style="padding-left:58px">
+                    <div class="member-dot m2"></div><span class="file-icon">🐍</span> anomalies.py
+                  </div>
+                  <div class="tree-file" onclick="showFile('generate')" style="padding-left:58px">
+                    <div class="member-dot m5"></div><span class="file-icon">🐍</span> generate.py
+                  </div>
+                </div>
+              </div>
+              <div class="tree-file" onclick="showFile('schema')" style="padding-left:52px">
+                <div class="member-dot m2"></div><span class="file-icon">🐍</span> validation/schema.py
+              </div>
+              <div class="tree-file" onclick="showFile('loaders')" style="padding-left:52px">
+                <div class="member-dot m2"></div><span class="file-icon">🐍</span> loaders/synthetic_loader.py
+              </div>
+            </div>
+          </div>
+
+          <div class="tree-file" onclick="showFile('pipeline')" style="padding-left:38px">
+            <div class="member-dot m3"></div><span class="file-icon">🐍</span> preprocessing/pipeline.py
+          </div>
+          <div class="tree-file" onclick="showFile('engineering')" style="padding-left:38px">
+            <div class="member-dot m3"></div><span class="file-icon">🐍</span> features/engineering.py
+          </div>
+
+          <div class="tree-section open" id="models-section">
+            <div class="tree-folder open" onclick="toggle('models-section')" style="padding-left:24px">
+              <span class="arrow">▶</span><span class="folder-icon">📂</span> models
+            </div>
+            <div class="tree-children">
+              <div class="tree-file" onclick="showFile('base')" style="padding-left:52px">
+                <div class="member-dot m3"></div><span class="file-icon">🐍</span> base.py
+              </div>
+              <div class="tree-file" onclick="showFile('isolation_forest')" style="padding-left:52px">
+                <div class="member-dot m3"></div><span class="file-icon">🐍</span> isolation_forest.py
+              </div>
+              <div class="tree-file" onclick="showFile('dbscan')" style="padding-left:52px">
+                <div class="member-dot m3"></div><span class="file-icon">🐍</span> dbscan.py
+              </div>
+              <div class="tree-file" onclick="showFile('gmm')" style="padding-left:52px">
+                <div class="member-dot m3"></div><span class="file-icon">🐍</span> gmm.py
+              </div>
+              <div class="tree-file" onclick="showFile('autoencoder')" style="padding-left:52px">
+                <div class="member-dot m3"></div><span class="file-icon">🐍</span> autoencoder.py
+              </div>
+            </div>
+          </div>
+
+          <div class="tree-section open" id="ensemble-section">
+            <div class="tree-folder open" onclick="toggle('ensemble-section')" style="padding-left:24px">
+              <span class="arrow">▶</span><span class="folder-icon">📂</span> ensemble
+            </div>
+            <div class="tree-children">
+              <div class="tree-file" onclick="showFile('detector')" style="padding-left:52px">
+                <div class="member-dot m3"></div><span class="file-icon">🐍</span> detector.py
+              </div>
+              <div class="tree-file" onclick="showFile('normalization')" style="padding-left:52px">
+                <div class="member-dot m3"></div><span class="file-icon">🐍</span> normalization.py
+              </div>
+              <div class="tree-file" onclick="showFile('threshold')" style="padding-left:52px">
+                <div class="member-dot m3"></div><span class="file-icon">🐍</span> threshold.py
+              </div>
+            </div>
+          </div>
+
+          <div class="tree-file" onclick="showFile('drift')" style="padding-left:38px">
+            <div class="member-dot m3"></div><span class="file-icon">🐍</span> drift/detection.py
+          </div>
+          <div class="tree-file" onclick="showFile('explainer')" style="padding-left:38px">
+            <div class="member-dot m4"></div><span class="file-icon">🐍</span> explainability/explainer.py
+          </div>
+          <div class="tree-file" onclick="showFile('replay')" style="padding-left:38px">
+            <div class="member-dot m1"></div><span class="file-icon">🐍</span> streaming/replay.py
+          </div>
+          <div class="tree-file" onclick="showFile('robustness')" style="padding-left:38px">
+            <div class="member-dot m2"></div><span class="file-icon">🐍</span> robustness/testing.py
+          </div>
+          <div class="tree-file" onclick="showFile('metrics')" style="padding-left:38px">
+            <div class="member-dot m5"></div><span class="file-icon">🐍</span> evaluation/metrics.py
+          </div>
+          <div class="tree-file" onclick="showFile('train')" style="padding-left:38px">
+            <div class="member-dot m3"></div><span class="file-icon">🐍</span> training/train.py
+          </div>
+        </div>
+      </div>
+
+      <!-- dashboard/ -->
+      <div class="tree-section open" id="dash-section">
+        <div class="tree-folder open" onclick="toggle('dash-section')">
+          <span class="arrow">▶</span><span class="folder-icon">📂</span> dashboard
+        </div>
+        <div class="tree-children">
+          <div class="tree-file" onclick="showFile('app')" style="padding-left:38px">
+            <div class="member-dot m4"></div><span class="file-icon">🐍</span> app.py
+          </div>
+        </div>
+      </div>
+
+      <!-- configs/ -->
+      <div class="tree-section open" id="cfg-section">
+        <div class="tree-folder open" onclick="toggle('cfg-section')">
+          <span class="arrow">▶</span><span class="folder-icon">📂</span> configs
+        </div>
+        <div class="tree-children">
+          <div class="tree-file" onclick="showFile('default_yaml')" style="padding-left:38px">
+            <div class="member-dot m1"></div><span class="file-icon">⚙️</span> default.yaml
+          </div>
+          <div class="tree-file" onclick="showFile('synthetic_yaml')" style="padding-left:38px">
+            <div class="member-dot m1"></div><span class="file-icon">⚙️</span> synthetic.yaml
+          </div>
+        </div>
+      </div>
+
+      <!-- tests/ -->
+      <div class="tree-section open" id="test-section">
+        <div class="tree-folder open" onclick="toggle('test-section')">
+          <span class="arrow">▶</span><span class="folder-icon">📂</span> tests
+        </div>
+        <div class="tree-children">
+          <div class="tree-file" onclick="showFile('test_gen')" style="padding-left:38px">
+            <div class="member-dot m5"></div><span class="file-icon">🧪</span> test_generator.py
+          </div>
+          <div class="tree-file" onclick="showFile('test_pipe')" style="padding-left:38px">
+            <div class="member-dot m5"></div><span class="file-icon">🧪</span> test_pipeline.py
+          </div>
+        </div>
+      </div>
+
+      <!-- root files -->
+      <div class="tree-file" onclick="showFile('readme')" style="padding-left:24px">
+        <div class="member-dot m5"></div><span class="file-icon">📄</span> README.md
+      </div>
+      <div class="tree-file" onclick="showFile('docker')" style="padding-left:24px">
+        <div class="member-dot m1"></div><span class="file-icon">🐳</span> Dockerfile
+      </div>
+      <div class="tree-file" onclick="showFile('reqs')" style="padding-left:24px">
+        <div class="member-dot m5"></div><span class="file-icon">📦</span> requirements.txt
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAIN EDITOR -->
+  <div class="main">
+
+    <!-- TABS -->
+    <div class="tabs" id="tabBar">
+      <div class="tab active" id="tab-process_simulator" onclick="showFile('process_simulator')">
+        <div class="tab-dot m1"></div> process_simulator.py
+        <span class="tab-close">×</span>
+      </div>
+      <div class="tab" id="tab-anomalies" onclick="showFile('anomalies')">
+        <div class="tab-dot m2"></div> anomalies.py
+        <span class="tab-close">×</span>
+      </div>
+      <div class="tab" id="tab-autoencoder" onclick="showFile('autoencoder')">
+        <div class="tab-dot m3"></div> autoencoder.py
+        <span class="tab-close">×</span>
+      </div>
+      <div class="tab" id="tab-app" onclick="showFile('app')">
+        <div class="tab-dot m4"></div> app.py
+        <span class="tab-close">×</span>
+      </div>
+      <div class="tab" id="tab-test_gen" onclick="showFile('test_gen')">
+        <div class="tab-dot m5"></div> test_generator.py
+        <span class="tab-close">×</span>
+      </div>
+    </div>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb" id="breadcrumb">
+      <span>INDRA-IIoT</span><span class="sep"> › </span>
+      <span>src</span><span class="sep"> › </span>
+      <span>data</span><span class="sep"> › </span>
+      <span>generator</span><span class="sep"> › </span>
+      <span style="color:var(--txt-primary)">process_simulator.py</span>
+    </div>
+
+    <!-- EDITOR BODY -->
+    <div class="editor-body">
+      <div class="editor-panels">
+
+        <!-- CODE AREA -->
+        <div class="editor-area">
+          <div class="line-numbers" id="lineNums"></div>
+          <div class="code-content" id="codeContent"></div>
+          <div class="minimap" id="minimap"></div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="right-panel">
+          <div class="panel-header">👥 Team Members</div>
+          <div class="member-cards">
+
+            <div class="member-card m1" onclick="showFile('process_simulator')">
+              <div class="member-card-name">⚙️ Member 1</div>
+              <div class="member-card-role">Backend / Core IIoT</div>
+              <div class="member-card-files">
+                <div>📄 process_simulator.py</div>
+                <div>📄 streaming/replay.py</div>
+                <div>📄 configs/default.yaml</div>
+                <div>📄 utils/config.py</div>
+                <div>📄 Dockerfile</div>
+              </div>
+            </div>
+
+            <div class="member-card m2" onclick="showFile('anomalies')">
+              <div class="member-card-name">📡 Member 2</div>
+              <div class="member-card-role">IoT / Sensor & Data Acquisition</div>
+              <div class="member-card-files">
+                <div>📄 anomalies.py</div>
+                <div>📄 data/loaders/*</div>
+                <div>📄 validation/schema.py</div>
+                <div>📄 robustness/testing.py</div>
+                <div>📄 scripts/eda_report.py</div>
+              </div>
+            </div>
+
+            <div class="member-card m3" onclick="showFile('autoencoder')">
+              <div class="member-card-name">🧠 Member 3</div>
+              <div class="member-card-role">AI/ML & Data Processing</div>
+              <div class="member-card-files">
+                <div>📄 models/* (all 4)</div>
+                <div>📄 ensemble/*</div>
+                <div>📄 features/engineering.py</div>
+                <div>📄 preprocessing/pipeline.py</div>
+                <div>📄 drift/detection.py</div>
+              </div>
+            </div>
+
+            <div class="member-card m4" onclick="showFile('app')">
+              <div class="member-card-name">🖥️ Member 4</div>
+              <div class="member-card-role">Frontend / Dashboard</div>
+              <div class="member-card-files">
+                <div>📄 dashboard/app.py</div>
+                <div>📄 explainability/explainer.py</div>
+                <div>📄 dashboard/components/*</div>
+                <div>📄 dashboard/pages/*</div>
+              </div>
+            </div>
+
+            <div class="member-card m5" onclick="showFile('test_gen')">
+              <div class="member-card-name">🔗 Member 5</div>
+              <div class="member-card-role">Integration, Testing & Docs</div>
+              <div class="member-card-files">
+                <div>📄 tests/test_generator.py</div>
+                <div>📄 tests/test_pipeline.py</div>
+                <div>📄 experiments/*</div>
+                <div>📄 evaluation/metrics.py</div>
+                <div>📄 README.md</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TERMINAL -->
+      <div class="terminal-panel">
+        <div class="terminal-tabs">
+          <div class="terminal-tab active">TERMINAL</div>
+          <div class="terminal-tab">PROBLEMS</div>
+          <div class="terminal-tab">OUTPUT</div>
+          <div class="terminal-tab">DEBUG</div>
+        </div>
+        <div class="terminal-body">
+          <div><span class="t-prompt">➜</span> <span class="t-path">INDRA-IIoT</span> <span class="t-cmd">git log --oneline --all | head -5</span></div>
+          <div><span class="t-info">a3f1c92</span> feat(m3): add autoencoder with per-feature MSE explainability</div>
+          <div><span class="t-info">b82e441</span> feat(m2): inject all 13 anomaly types with budget system</div>
+          <div><span class="t-info">c19d307</span> feat(m1): add process simulator with 8 operating regimes</div>
+          <div><span class="t-info">d55f891</span> feat(m4): streamlit dashboard — 7 pages, plotly charts</div>
+          <div><span class="t-info">e00123b</span> feat(m5): pytest coverage for generator and pipeline</div>
+          <div>&nbsp;</div>
+          <div><span class="t-prompt">➜</span> <span class="t-path">INDRA-IIoT</span> <span class="t-cmd">python -m streamlit run dashboard/app.py</span></div>
+          <div><span class="t-ok">✔</span> Dashboard running at http://localhost:8501 <span class="t-cursor"></span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- STATUS BAR -->
+    <div class="statusbar">
+      <div class="status-item"><span class="status-branch">⎇ main</span></div>
+      <div class="status-item">🔔 0 errors · 0 warnings</div>
+      <div class="status-item">👥 5 contributors</div>
+      <div class="status-right">
+        <div class="status-item"><span class="status-lang">Python 3.11</span></div>
+        <div class="status-item">UTF-8</div>
+        <div class="status-item">Ln 1, Col 1</div>
+        <div class="status-item">Spaces: 4</div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+// ── FILE CONTENTS ───────────────────────────────────────────────────────────
+const files = {
+  process_simulator: {
+    breadcrumb: ['INDRA-IIoT','src','data','generator','process_simulator.py'],
+    member: 'm1',
+    lines: [
+`<span class="cmt">"""</span>`,
+`<span class="cmt">  process_simulator.py</span>  <span class="badge m1">Member 1 — Backend / Core IIoT</span>`,
+`<span class="cmt">  Simulates a multi-train water treatment ICS process.</span>`,
+`<span class="cmt">  Produces 172,800 rows × 92 sensor columns at 1s frequency.</span>`,
+`<span class="cmt">"""</span>`,
+``,
+`<span class="kw">from</span> <span class="fn">dataclasses</span> <span class="kw">import</span> dataclass`,
+`<span class="kw">import</span> numpy <span class="kw">as</span> np`,
+`<span class="kw">import</span> pandas <span class="kw">as</span> pd`,
+``,
+`<span class="cmt"># ── Operating Regimes ────────────────────────────────────────</span>`,
+`MODE_TARGET_LOAD = {`,
+`    <span class="str">"startup"</span>:      <span class="num">0.0</span>,   <span class="cmt"># ramps 0 → normal target</span>`,
+`    <span class="str">"normal"</span>:       <span class="num">0.55</span>,`,
+`    <span class="str">"low_load"</span>:     <span class="num">0.30</span>,`,
+`    <span class="str">"medium_load"</span>:  <span class="num">0.70</span>,`,
+`    <span class="str">"high_load"</span>:    <span class="num">0.92</span>,`,
+`    <span class="str">"shutdown"</span>:     <span class="num">0.0</span>,   <span class="cmt"># ramps current → 0</span>`,
+`    <span class="str">"transition"</span>:   <span class="kw">None</span>,  <span class="cmt"># linear interp</span>`,
+`}`,
+``,
+`<span class="kw">class</span> <span class="cls">ProcessSimulator</span>:`,
+`    <span class="cmt">"""Generates coherent multi-train industrial time series."""</span>`,
+``,
+`    <span class="kw">def</span> <span class="fn">__init__</span>(self, n_trains=<span class="num">8</span>, duration_s=<span class="num">172800</span>, seed=<span class="num">42</span>):`,
+`        self.n_trains = n_trains          <span class="cmt"># 8 trains × 11 tags = 88 sensors</span>`,
+`        self.rng = np.random.default_rng(seed)`,
+``,
+`    <span class="kw">def</span> <span class="fn">_step_train</span>(self, t, train_idx, load_target):`,
+`        <span class="cmt"># Pump: low-pass filter toward load target (τ = 120s)</span>`,
+`        st.pump_speed += (load_target - st.pump_speed) * (<span class="num">1</span> / <span class="num">120</span>)`,
+``,
+`        <span class="cmt"># Tank: proportional inlet controller around 55% setpoint</span>`,
+`        inflow  = <span class="num">4.5</span> + <span class="num">0.35</span> * (<span class="num">55.0</span> - st.tank_level)`,
+`        outflow = st.pump_speed * <span class="num">9.0</span>`,
+``,
+`        <span class="cmt"># Physical coupling: flow → pressure → dosing → quality</span>`,
+`        flow_1     = effective_speed * <span class="num">42.0</span> + noise(<span class="num">0</span>, <span class="num">0.4</span>)`,
+`        pressure_1 = <span class="num">1.0</span> + effective_speed * <span class="num">5.2</span>`,
+`        quality    = <span class="num">95.0</span> - <span class="num">30.0</span> * flow_error - <span class="num">15.0</span> * dosing_error`,
+``,
+`    <span class="kw">def</span> <span class="fn">generate</span>(self) -> <span class="tp">pd.DataFrame</span>:`,
+`        <span class="cmt"># Run simulation step-by-step, return 172,800 × 97 DataFrame</span>`,
+`        ...`,
+    ]
+  },
+
+  anomalies: {
+    breadcrumb: ['INDRA-IIoT','src','data','generator','anomalies.py'],
+    member: 'm2',
+    lines: [
+`<span class="cmt">"""</span>`,
+`<span class="cmt">  anomalies.py</span>  <span class="badge m2">Member 2 — IoT / Sensor & Data Acquisition</span>`,
+`<span class="cmt">  Injects 13 anomaly types AFTER clean simulation.</span>`,
+`<span class="cmt">  Labels stored separately — never used in training.</span>`,
+`<span class="cmt">"""</span>`,
+``,
+`ANOMALY_TYPES = [`,
+`    <span class="str">"sudden_spike"</span>,        <span class="cmt"># 3-6σ, 5-60s window</span>`,
+`    <span class="str">"sudden_drop"</span>,         <span class="cmt"># 3-6σ, 5-60s window</span>`,
+`    <span class="str">"gradual_drift"</span>,       <span class="cmt"># 2-5%/hr, 1h-6h window</span>`,
+`    <span class="str">"sensor_bias"</span>,         <span class="cmt"># ±1.5-3σ constant offset</span>`,
+`    <span class="str">"sensor_scaling"</span>,      <span class="cmt"># α ∈ {0.5, 0.7, 1.3, 1.8}</span>`,
+`    <span class="str">"increased_noise"</span>,     <span class="cmt"># 4-8× noise amplification</span>`,
+`    <span class="str">"missing_sensor"</span>,      <span class="cmt"># NaN dropout (30s-15min)</span>`,
+`    <span class="str">"stuck_sensor"</span>,        <span class="cmt"># frozen at last value</span>`,
+`    <span class="str">"outlier"</span>,             <span class="cmt"># 5-9σ single-sample spikes</span>`,
+`    <span class="str">"correlated_multi_sensor"</span>,  <span class="cmt"># correlated group deviation</span>`,
+`    <span class="str">"actuator_malfunction"</span>,     <span class="cmt"># MV_* valve freezes</span>`,
+`    <span class="str">"coordinated_perturbation"</span>, <span class="cmt"># coordinated cyberattack</span>`,
+`    <span class="str">"distribution_shift"</span>,       <span class="cmt"># shift + scale full dist</span>`,
+`]`,
+``,
+`<span class="kw">class</span> <span class="cls">AnomalyInjector</span>:`,
+`    <span class="kw">def</span> <span class="fn">inject</span>(self, df, anomaly_types, max_anomaly_fraction=<span class="num">0.08</span>):`,
+`        <span class="cmt"># Budget: max 8% of all rows may be anomalous</span>`,
+`        budget    = <span class="kw">int</span>(n * max_anomaly_fraction)`,
+`        max_events = <span class="kw">min</span>(<span class="num">60</span>, budget // <span class="num">200</span> + <span class="num">4</span>)`,
+``,
+`        <span class="cmt"># Greedy injection until budget consumed</span>`,
+`        <span class="kw">while</span> used < budget <span class="kw">and</span> <span class="kw">len</span>(events) < max_events:`,
+`            atype = self.rng.choice(anomaly_types)`,
+`            event = self._inject_one(out, sensor_cols, atype)`,
+`            ...`,
+``,
+`    <span class="cmt"># Correlated sensor groups for multi-sensor anomalies:</span>`,
+`    <span class="cmt"># (FIT_{t}01, PIT_{t}01)</span>`,
+`    <span class="cmt"># (FIT_{t}02, PIT_{t}02, AIT_{t}01)</span>`,
+`    <span class="cmt"># (LIT_{t}01, P_{t}01_SPD, FIT_{t}01)</span>`,
+    ]
+  },
+
+  autoencoder: {
+    breadcrumb: ['INDRA-IIoT','src','models','autoencoder.py'],
+    member: 'm3',
+    lines: [
+`<span class="cmt">"""</span>`,
+`<span class="cmt">  autoencoder.py</span>  <span class="badge m3">Member 3 — AI/ML & Data Processing</span>`,
+`<span class="cmt">  PyTorch autoencoder: reconstruction error = anomaly score.</span>`,
+`<span class="cmt">  per-feature MSE enables sensor-level explainability.</span>`,
+`<span class="cmt">"""</span>`,
+``,
+`<span class="kw">import</span> torch`,
+`<span class="kw">import</span> torch.nn <span class="kw">as</span> nn`,
+``,
+`<span class="kw">class</span> <span class="cls">AutoencoderNet</span>(nn.Module):`,
+`    <span class="cmt">"""Encoder → Latent(16) → Decoder"""</span>`,
+`    <span class="cmt"># Input(n) → 128 → 64 → 32 → 16 → 32 → 64 → 128 → n</span>`,
+``,
+`<span class="kw">class</span> <span class="cls">AutoencoderDetector</span>(<span class="cls">BaseAnomalyDetector</span>):`,
+``,
+`    <span class="kw">def</span> <span class="fn">fit</span>(self, X) -> <span class="str">"AutoencoderDetector"</span>:`,
+`        <span class="cmt"># Loss: MSELoss(reduction='none') ← per-feature, per-sample</span>`,
+`        criterion = nn.<span class="cls">MSELoss</span>(reduction=<span class="str">"none"</span>)`,
+`        optimizer = optim.<span class="cls">Adam</span>(self.model_.parameters(), lr=<span class="num">0.001</span>)`,
+``,
+`        <span class="kw">for</span> epoch <span class="kw">in</span> <span class="kw">range</span>(self.epochs):`,
+`            <span class="cmt"># Train → Validate → Early stopping (patience=5)</span>`,
+`            <span class="kw">if</span> avg_val_loss >= best_val_loss:`,
+`                patience_counter += <span class="num">1</span>`,
+`                <span class="kw">if</span> patience_counter >= <span class="num">5</span>: <span class="kw">break</span>`,
+``,
+`    <span class="kw">def</span> <span class="fn">score_samples</span>(self, X) -> <span class="tp">np.ndarray</span>:`,
+`        <span class="cmt"># Per-sample MSE → normalize to [0,1] using training p1/p99</span>`,
+`        normalized = (per_sample - p1) / (p99 - p1 + <span class="num">1e-8</span>)`,
+`        <span class="kw">return</span> np.clip(normalized, <span class="num">0.0</span>, <span class="num">1.0</span>)`,
+``,
+`    <span class="kw">def</span> <span class="fn">score_samples_per_feature</span>(self, X) -> <span class="tp">np.ndarray</span>:`,
+`        <span class="cmt"># Returns (n_samples, n_features) ← KEY for explainability</span>`,
+`        _, per_feature = self._raw_scores(X_tensor)`,
+`        <span class="kw">return</span> per_feature`,
+``,
+`    <span class="kw">def</span> <span class="fn">get_latent_representation</span>(self, X) -> <span class="tp">np.ndarray</span>:`,
+`        <span class="cmt"># (n_samples, 16) embeddings → useful for drift detection</span>`,
+`        z = self.model_.encode(X_tensor).cpu().numpy()`,
+`        <span class="kw">return</span> z`,
+    ]
+  },
+
+  app: {
+    breadcrumb: ['INDRA-IIoT','dashboard','app.py'],
+    member: 'm4',
+    lines: [
+`<span class="cmt">"""</span>`,
+`<span class="cmt">  dashboard/app.py</span>  <span class="badge m4">Member 4 — Frontend / Dashboard</span>`,
+`<span class="cmt">  7-page Streamlit dashboard. Runs at http://localhost:8501</span>`,
+`<span class="cmt">"""</span>`,
+``,
+`<span class="kw">import</span> streamlit <span class="kw">as</span> st`,
+`<span class="kw">import</span> plotly.express <span class="kw">as</span> px`,
+`<span class="kw">import</span> plotly.graph_objects <span class="kw">as</span> go`,
+``,
+`st.set_page_config(`,
+`    page_title=<span class="str">"INDRA-IIoT Anomaly Detection Dashboard"</span>,`,
+`    page_icon=<span class="str">"🏭"</span>, layout=<span class="str">"wide"</span>`,
+`)`,
+``,
+`PAGES = [`,
+`    <span class="str">"📊 System Overview"</span>,      <span class="cmt"># metrics, pie chart, sensor snapshot</span>`,
+`    <span class="str">"📈 Live Anomaly Timeline"</span>, <span class="cmt"># sliding window, red-X anomaly markers</span>`,
+`    <span class="str">"🔍 Anomaly Investigation"</span>, <span class="cmt"># per-event deep-dive ±300 samples</span>`,
+`    <span class="str">"🔗 Sensor Relationships"</span>,  <span class="cmt"># correlation heatmap + scatter</span>`,
+`    <span class="str">"📋 Model Comparison"</span>,     <span class="cmt"># ROC-AUC/PR-AUC/F1 + latency</span>`,
+`    <span class="str">"🌊 Drift Monitoring"</span>,     <span class="cmt"># ADWIN drift events</span>`,
+`    <span class="str">"🛡️ Robustness Testing"</span>,   <span class="cmt"># AUC under perturbations</span>`,
+`]`,
+``,
+`<span class="kw">def</span> <span class="fn">render_overview_page</span>(df, events, eval_results):`,
+`    col1, col2, col3, col4, col5 = st.columns(<span class="num">5</span>)`,
+`    <span class="kw">with</span> col1: st.metric(<span class="str">"Total Samples"</span>, <span class="kw">f</span><span class="str">"{len(df):,}"</span>)`,
+`    <span class="kw">with</span> col2: st.metric(<span class="str">"Anomaly Rate"</span>, <span class="kw">f</span><span class="str">"{anomaly_frac:.2%}"</span>)`,
+`    ...`,
+``,
+`<span class="kw">def</span> <span class="fn">render_investigation_page</span>(df, events):`,
+`    <span class="cmt"># Highlight anomaly window in red on sensor plot</span>`,
+`    fig.add_vrect(x0=event[<span class="str">'start_time'</span>], x1=event[<span class="str">'end_time'</span>],`,
+`                  fillcolor=<span class="str">"red"</span>, opacity=<span class="num">0.1</span>)`,
+    ]
+  },
+
+  test_gen: {
+    breadcrumb: ['INDRA-IIoT','tests','test_generator.py'],
+    member: 'm5',
+    lines: [
+`<span class="cmt">"""</span>`,
+`<span class="cmt">  test_generator.py</span>  <span class="badge m5">Member 5 — Integration, Testing & Documentation</span>`,
+`<span class="cmt">  pytest coverage: shape, schema, reproducibility, all 13 anomaly types.</span>`,
+`<span class="cmt">"""</span>`,
+``,
+`<span class="kw">import</span> pytest`,
+`<span class="kw">from</span> <span class="fn">src.data.generator.generate</span> <span class="kw">import</span> run_generation`,
+`<span class="kw">from</span> <span class="fn">src.data.validation.schema</span> <span class="kw">import</span> validate_schema`,
+``,
+`<span class="kw">def</span> <span class="fn">test_dataset_shape</span>():`,
+`    df, events = run_generation(n_rows=<span class="num">500</span>)`,
+`    <span class="kw">assert</span> df.shape[<span class="num">1</span>] == <span class="num">97</span>   <span class="cmt"># 92 sensors + 5 meta columns</span>`,
+``,
+`<span class="kw">def</span> <span class="fn">test_no_label_leakage</span>():`,
+`    <span class="cmt"># CRITICAL: labels must never appear in feature matrix</span>`,
+`    feat_cols = feature_columns(df)`,
+`    <span class="kw">assert</span> <span class="str">"is_anomaly"</span>   <span class="kw">not in</span> feat_cols`,
+`    <span class="kw">assert</span> <span class="str">"anomaly_type"</span> <span class="kw">not in</span> feat_cols`,
+``,
+`<span class="kw">def</span> <span class="fn">test_reproducibility</span>():`,
+`    df1, _ = run_generation(seed=<span class="num">42</span>)`,
+`    df2, _ = run_generation(seed=<span class="num">42</span>)`,
+`    pd.testing.assert_frame_equal(df1, df2)`,
+``,
+`<span class="kw">def</span> <span class="fn">test_anomaly_fraction</span>():`,
+`    anomaly_frac = df[<span class="str">"is_anomaly"</span>].mean()`,
+`    <span class="kw">assert</span> anomaly_frac <= <span class="num">0.08</span>  <span class="cmt"># max 8% budget</span>`,
+``,
+`<span class="kw">def</span> <span class="fn">test_timestamp_monotonic</span>():`,
+`    <span class="kw">assert</span> df[<span class="str">"timestamp"</span>].is_monotonic_increasing`,
+``,
+`<span class="cmt"># Run: pytest tests/ -v</span>`,
+    ]
+  }
+};
+
+// ── RENDER ──────────────────────────────────────────────────────────────────
+let currentFile = 'process_simulator';
+
+function showFile(name) {
+  if (!files[name]) return;
+  currentFile = name;
+  const f = files[name];
+
+  // Breadcrumb
+  document.getElementById('breadcrumb').innerHTML =
+    f.breadcrumb.map((p, i) =>
+      i < f.breadcrumb.length - 1
+        ? `<span>${p}</span><span class="sep"> › </span>`
+        : `<span style="color:var(--txt-primary)">${p}</span>`
+    ).join('');
+
+  // Line numbers
+  const nums = document.getElementById('lineNums');
+  nums.innerHTML = f.lines.map((_, i) => `<div>${i+1}</div>`).join('');
+
+  // Code
+  const code = document.getElementById('codeContent');
+  code.innerHTML = f.lines.map(l => `<div class="code-line">${l || '&nbsp;'}</div>`).join('');
+
+  // Minimap
+  const colors = { m1:'m1c', m2:'m2c', m3:'m3c', m4:'m4c', m5:'m5c' };
+  const mc = colors[f.member];
+  const mini = document.getElementById('minimap');
+  mini.innerHTML = '<div class="minimap-bar">' +
+    f.lines.map((l, i) =>
+      `<div class="mini-line ${i > 0 && i < 5 ? mc : (i % 4 === 0 ? mc : '')}"></div>`
+    ).join('') + '</div>';
+
+  // Highlight active file in tree
+  document.querySelectorAll('.tree-file').forEach(el => el.classList.remove('active'));
+  const treeFile = [...document.querySelectorAll('.tree-file')]
+    .find(el => el.getAttribute('onclick') === `showFile('${name}')`);
+  if (treeFile) treeFile.classList.add('active');
+
+  // Highlight active tab
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  const tab = document.getElementById(`tab-${name}`);
+  if (tab) tab.classList.add('active');
+}
+
+function toggle(sectionId) {
+  const sec = document.getElementById(sectionId);
+  const folder = sec.querySelector('.tree-folder');
+  sec.classList.toggle('open');
+  folder.classList.toggle('open');
+}
+
+// Initial render
+showFile('process_simulator');
+</script>
+</body>
+</html>

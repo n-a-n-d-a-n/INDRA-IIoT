@@ -1,0 +1,84 @@
+# Base configuration shared by all dataset-specific configs.
+# Dataset-specific files (configs/synthetic.yaml, configs/swat.yaml, configs/wadi.yaml)
+# are loaded on top of this file and only need to override what differs.
+
+project:
+  name: INDRA-IIoT
+  random_seed: 42
+
+dataset:
+  # one of: synthetic, swat, wadi -- overridden per dataset config
+  name: synthetic
+  sampling_frequency: "1s"
+
+split:
+  # Chronological split -- NEVER random row shuffling for this time-series data.
+  train_fraction: 0.5    # long normal period used to fit unsupervised models
+  val_fraction: 0.2       # later normal period used for threshold/model calibration
+  test_fraction: 0.3      # unseen normal + injected anomalies, evaluation only
+
+features:
+  window_size: 60
+  rolling_windows: [10, 30, 60]
+  include_cross_sensor_features: true
+  variance_filter_threshold: 1.0e-6
+  correlation_filter_threshold: 0.98
+
+models:
+  isolation_forest:
+    n_estimators: 200
+    max_samples: "auto"
+    contamination: "auto"
+    random_state: 42
+
+  dbscan:
+    eps: 2.5
+    min_samples: 10
+    use_pca: true
+    pca_components: 10
+
+  gmm:
+    n_components: 4
+    covariance_type: "diag"
+    random_state: 42
+    max_iter: 200
+
+  autoencoder:
+    hidden_dims: [128, 64, 32]
+    latent_dim: 16
+    epochs: 30
+    batch_size: 256
+    learning_rate: 0.001
+    weight_decay: 1.0e-5
+
+score_normalization:
+  method: percentile   # percentile | robust_scale | validation_calibration
+
+ensemble:
+  enabled: true
+  weights:
+    isolation_forest: 0.25
+    dbscan: 0.25
+    gmm: 0.25
+    autoencoder: 0.25
+
+threshold:
+  method: adaptive   # static | adaptive
+  static_percentile: 99.0
+  adaptive:
+    lookback_window: 500
+    percentile: 99.0
+    min_history: 100
+
+streaming:
+  enabled: true
+  default_replay_speed: 1.0
+
+drift:
+  method: adwin      # adwin | page_hinkley
+  confirmation_window: 50
+  stability_period: 200
+
+logging:
+  mlflow_tracking_uri: "file:./reports/mlruns"
+  experiment_name: "indra-iiot"

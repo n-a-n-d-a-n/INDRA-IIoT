@@ -1,0 +1,23 @@
+[project]
+name = "indra-iiot"
+version = "0.1.0"
+description = "Adaptive Multi-Model Unsupervised Anomaly Detection and Explainability Framework for Industrial IoT Systems"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "unit: Dataset-independent unit and integration tests (no proprietary or generated disk artifacts required)",
+    "synthetic_data: Tests requiring locally generated synthetic dataset or model artifacts",
+    "swat: Integration tests requiring local SWaT proprietary Parquet datasets or SWaT score/scenario artifacts",
+    "wadi: Integration tests requiring local WaDi.A2 proprietary Parquet datasets or WaDi score/scenario artifacts",
+    "benchmark: Benchmark integrity and cross-dataset reproducibility tests",
+]
+
+[tool.black]
+line-length = 100
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

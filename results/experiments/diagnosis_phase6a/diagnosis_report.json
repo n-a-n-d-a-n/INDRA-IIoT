@@ -1,0 +1,344 @@
+{
+  "swat": {
+    "model_diagnostics": {
+      "if": {
+        "threshold": 0.999999741735388,
+        "score_min": 0.0,
+        "score_max": 1.0,
+        "score_mean": 0.6177953400451839,
+        "score_std": 0.2605771318233069,
+        "pct_zeros": 0.0016,
+        "pct_ceiling_ones": 0.1246,
+        "is_degenerate": false,
+        "metrics": {
+          "roc_auc": 0.8298,
+          "pr_auc": 0.5183,
+          "precision": 0.649,
+          "recall": 0.6666,
+          "f1": 0.6577,
+          "accuracy": 0.9158,
+          "fpr": 0.0498,
+          "tp": 36385,
+          "fp": 19677,
+          "tn": 375658,
+          "fn": 18199,
+          "events_detected": 18,
+          "total_events": 35,
+          "event_detection_rate": 0.5143,
+          "median_delay_seconds": 57.5,
+          "mean_delay_seconds": 317.1
+        }
+      },
+      "dbscan": {
+        "threshold": 0.010000000009313226,
+        "score_min": 0.0,
+        "score_max": 1.0,
+        "score_mean": 0.01000180032405833,
+        "score_std": 0.09950760932881464,
+        "pct_zeros": 0.99,
+        "pct_ceiling_ones": 0.01,
+        "is_degenerate": false,
+        "metrics": {
+          "roc_auc": 0.4967,
+          "pr_auc": 0.121,
+          "precision": 0.0513,
+          "recall": 0.0042,
+          "f1": 0.0078,
+          "accuracy": 0.8697,
+          "fpr": 0.0108,
+          "tp": 231,
+          "fp": 4269,
+          "tn": 391066,
+          "fn": 54353,
+          "events_detected": 4,
+          "total_events": 35,
+          "event_detection_rate": 0.1143,
+          "median_delay_seconds": 392.0,
+          "mean_delay_seconds": 433.2
+        }
+      },
+      "ae": {
+        "threshold": 0.999994695186615,
+        "score_min": 0.30541011691093445,
+        "score_max": 1.0,
+        "score_mean": 0.9083935618400574,
+        "score_std": 0.18476562201976776,
+        "pct_zeros": 0.0,
+        "pct_ceiling_ones": 0.7829,
+        "is_degenerate": false,
+        "metrics": {
+          "roc_auc": 0.5948,
+          "pr_auc": 0.1464,
+          "precision": 0.1471,
+          "recall": 0.9489,
+          "f1": 0.2546,
+          "accuracy": 0.326,
+          "fpr": 0.76,
+          "tp": 51797,
+          "fp": 300436,
+          "tn": 94899,
+          "fn": 2787,
+          "events_detected": 32,
+          "total_events": 35,
+          "event_detection_rate": 0.9143,
+          "median_delay_seconds": 0.0,
+          "mean_delay_seconds": 17.6
+        }
+      },
+      "gmm": {
+        "threshold": 0.0,
+        "score_min": 0.0,
+        "score_max": 0.0,
+        "score_mean": 0.0,
+        "score_std": 0.0,
+        "pct_zeros": 1.0,
+        "pct_ceiling_ones": 0.0,
+        "is_degenerate": true,
+        "metrics": {
+          "roc_auc": 0.5,
+          "pr_auc": 0.1213,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.8787,
+          "fpr": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 395335,
+          "fn": 54584,
+          "events_detected": 0,
+          "total_events": 35,
+          "event_detection_rate": 0.0,
+          "median_delay_seconds": 0.0,
+          "mean_delay_seconds": 0.0
+        }
+      },
+      "ensemble": {
+        "threshold": 0.45330294966697693,
+        "score_min": 0.08471490442752838,
+        "score_max": 0.75,
+        "score_mean": 0.3840476833493867,
+        "score_std": 0.09730601914753015,
+        "pct_zeros": 0.0,
+        "pct_ceiling_ones": 0.0,
+        "is_degenerate": false,
+        "metrics": {
+          "roc_auc": 0.8332,
+          "pr_auc": 0.5002,
+          "precision": 0.31,
+          "recall": 0.7615,
+          "f1": 0.4406,
+          "accuracy": 0.7654,
+          "fpr": 0.234,
+          "tp": 41566,
+          "fp": 92512,
+          "tn": 302823,
+          "fn": 13018,
+          "events_detected": 24,
+          "total_events": 35,
+          "event_detection_rate": 0.6857,
+          "median_delay_seconds": 4.0,
+          "mean_delay_seconds": 165.0
+        }
+      }
+    },
+    "detector_correlation": {
+      "score_if": {
+        "score_if": 1.0,
+        "score_dbscan": -0.05065037453713683,
+        "score_ae": 0.45363211256874136,
+        "score_gmm": NaN
+      },
+      "score_dbscan": {
+        "score_if": -0.05065037453713683,
+        "score_dbscan": 1.0,
+        "score_ae": -0.04077524254674923,
+        "score_gmm": NaN
+      },
+      "score_ae": {
+        "score_if": 0.45363211256874136,
+        "score_dbscan": -0.04077524254674923,
+        "score_ae": 1.0,
+        "score_gmm": NaN
+      },
+      "score_gmm": {
+        "score_if": NaN,
+        "score_dbscan": NaN,
+        "score_ae": NaN,
+        "score_gmm": NaN
+      }
+    },
+    "root_cause_summary": "SWaT failure: GMM threshold collapsed to 0.0 (F1=0.0); Autoencoder had 76% FPR (300k FP); DBSCAN had 0.42% recall. Equal weighting (0.25 each) dragged IF F1 down from 0.6577 to 0.4406."
+  },
+  "wadi": {
+    "model_diagnostics": {
+      "if": {
+        "threshold": 0.9999956957648547,
+        "score_min": 0.020157995592501834,
+        "score_max": 1.0,
+        "score_mean": 0.4429484984321488,
+        "score_std": 0.25147270648074976,
+        "pct_zeros": 0.0,
+        "pct_ceiling_ones": 0.0303,
+        "is_degenerate": false,
+        "metrics": {
+          "roc_auc": 0.7551,
+          "pr_auc": 0.1703,
+          "precision": 0.2407,
+          "recall": 0.1264,
+          "f1": 0.1658,
+          "accuracy": 0.9265,
+          "fpr": 0.0244,
+          "tp": 1261,
+          "fp": 3977,
+          "tn": 158847,
+          "fn": 8716,
+          "events_detected": 6,
+          "total_events": 14,
+          "event_detection_rate": 0.4286,
+          "median_delay_seconds": 244.5,
+          "mean_delay_seconds": 273.5
+        }
+      },
+      "dbscan": {
+        "threshold": 0.9999999900000002,
+        "score_min": 0.0,
+        "score_max": 0.9999999900000002,
+        "score_mean": 0.6509533528588266,
+        "score_std": 0.41159149281343277,
+        "pct_zeros": 0.01,
+        "pct_ceiling_ones": 0.0,
+        "is_degenerate": false,
+        "metrics": {
+          "roc_auc": 0.5238,
+          "pr_auc": 0.0585,
+          "precision": 0.054,
+          "recall": 0.5229,
+          "f1": 0.0978,
+          "accuracy": 0.4433,
+          "fpr": 0.5616,
+          "tp": 5217,
+          "fp": 91442,
+          "tn": 71382,
+          "fn": 4760,
+          "events_detected": 12,
+          "total_events": 14,
+          "event_detection_rate": 0.8571,
+          "median_delay_seconds": 0.0,
+          "mean_delay_seconds": 66.3
+        }
+      },
+      "ae": {
+        "threshold": 1.0,
+        "score_min": 0.020540935918688774,
+        "score_max": 1.0,
+        "score_mean": 0.6309952735900879,
+        "score_std": 0.4267636835575104,
+        "pct_zeros": 0.0,
+        "pct_ceiling_ones": 0.5628,
+        "is_degenerate": true,
+        "metrics": {
+          "roc_auc": 0.5429,
+          "pr_auc": 0.0616,
+          "precision": 0.0594,
+          "recall": 0.5792,
+          "f1": 0.1078,
+          "accuracy": 0.4464,
+          "fpr": 0.5618,
+          "tp": 5779,
+          "fp": 91470,
+          "tn": 71354,
+          "fn": 4198,
+          "events_detected": 12,
+          "total_events": 14,
+          "event_detection_rate": 0.8571,
+          "median_delay_seconds": 0.0,
+          "mean_delay_seconds": 38.3
+        }
+      },
+      "gmm": {
+        "threshold": 0.9999999900000002,
+        "score_min": 0.016855604393193533,
+        "score_max": 0.9999999900000002,
+        "score_mean": 0.6891284225209827,
+        "score_std": 0.37955055575563607,
+        "pct_zeros": 0.0,
+        "pct_ceiling_ones": 0.0,
+        "is_degenerate": false,
+        "metrics": {
+          "roc_auc": 0.5172,
+          "pr_auc": 0.0594,
+          "precision": 0.0585,
+          "recall": 0.5703,
+          "f1": 0.1061,
+          "accuracy": 0.4454,
+          "fpr": 0.5623,
+          "tp": 5690,
+          "fp": 91548,
+          "tn": 71276,
+          "fn": 4287,
+          "events_detected": 11,
+          "total_events": 14,
+          "event_detection_rate": 0.7857,
+          "median_delay_seconds": 0.0,
+          "mean_delay_seconds": 18.1
+        }
+      },
+      "ensemble": {
+        "threshold": 0.9429209412719239,
+        "score_min": 0.05251792256912036,
+        "score_max": 0.999999995,
+        "score_mean": 0.603506373968821,
+        "score_std": 0.31825776304473213,
+        "pct_zeros": 0.0,
+        "pct_ceiling_ones": 0.0,
+        "is_degenerate": false,
+        "metrics": {
+          "roc_auc": 0.6358,
+          "pr_auc": 0.1435,
+          "precision": 0.2269,
+          "recall": 0.3275,
+          "f1": 0.268,
+          "accuracy": 0.8967,
+          "fpr": 0.0684,
+          "tp": 3267,
+          "fp": 11133,
+          "tn": 151691,
+          "fn": 6710,
+          "events_detected": 9,
+          "total_events": 14,
+          "event_detection_rate": 0.6429,
+          "median_delay_seconds": 22.0,
+          "mean_delay_seconds": 100.7
+        }
+      }
+    },
+    "detector_correlation": {
+      "score_if": {
+        "score_if": 1.0,
+        "score_dbscan": 0.17098755821752742,
+        "score_ae": 0.11961728722233078,
+        "score_gmm": 0.22496971630081317
+      },
+      "score_dbscan": {
+        "score_if": 0.17098755821752742,
+        "score_dbscan": 1.0,
+        "score_ae": 0.9765725808251732,
+        "score_gmm": 0.9707488289390196
+      },
+      "score_ae": {
+        "score_if": 0.11961728722233078,
+        "score_dbscan": 0.9765725808251732,
+        "score_ae": 1.0,
+        "score_gmm": 0.9611953297871588
+      },
+      "score_gmm": {
+        "score_if": 0.22496971630081317,
+        "score_dbscan": 0.9707488289390196,
+        "score_ae": 0.9611953297871588,
+        "score_gmm": 1.0
+      }
+    },
+    "root_cause_summary": "WaDi failure: DBSCAN, AE, GMM scores saturated at 1.0 ceiling, causing ~56% FPR each. Ensemble mitigated this to 6.84% FPR."
+  }
+}

@@ -1,0 +1,95 @@
+# ==============================================================================
+# INDRA-IIoT — Docker Build Context Exclusions
+# ==============================================================================
+# Keeps Docker build context small and excludes virtualenvs, caches,
+# proprietary SUTD datasets, archives, secrets, and local temporary artifacts.
+
+.git/
+.gitignore
+.gitattributes
+
+# Virtual environments & caches
+.venv/
+venv/
+env/
+ENV/
+.conda/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+.eggs/
+*.whl
+
+# Archives & proprietary/generated datasets
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+OneDrive_*.zip
+data/raw/swat/*
+!data/raw/swat/.gitkeep
+data/raw/wadi/*
+!data/raw/wadi/.gitkeep
+data/raw/synthetic/*
+!data/raw/synthetic/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.parquet
+
+# Serialized model weights & generated reports
+models/*
+!models/.gitkeep
+!models/README.md
+*.joblib
+*.pt
+*.pth
+*.pkl
+*.onnx
+*.h5
+*.npy
+*.npz
+reports/*
+!reports/.gitkeep
+mlruns/
+
+# Record-level / dataset-derived benchmark artifacts
+results/**/scores.parquet
+results/**/incidents.json
+results/**/scenario_eval.csv
+results/**/sensor_baselines.json
+results/**/training_config.json
+results/**/data_audit.json
+results/**/data_audit.md
+results/**/feature_manifest.json
+results/**/run_summary.md
+
+# Secrets, OS/IDE files & temporary helpers
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.log
+*.tmp
+*.bak
+scratch/
+powershell.cmd

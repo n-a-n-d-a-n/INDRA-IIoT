@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  generate:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+    command: >
+      python -m src.data.generator.generate
+      --config configs/default.yaml configs/synthetic.yaml
+      --out data/raw/synthetic/
+
+  dashboard:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ./models:/app/models
+    ports:
+      - "8501:8501"
+    command: >
+      streamlit run dashboard/app.py
+      --server.address=0.0.0.0 --server.port=8501

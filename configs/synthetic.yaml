@@ -1,0 +1,45 @@
+# Synthetic industrial process configuration.
+# Loaded as: load_config("configs/default.yaml", "configs/synthetic.yaml")
+
+dataset:
+  name: synthetic
+
+generator:
+  seed: 42
+  duration: "48h"
+  sampling_frequency: "1s"
+  n_trains: 8              # parallel process trains -> ~10 signals/train + shared sensors
+  ambient_noise_std: 0.02  # fraction of signal range
+  regime_schedule:
+    # Sequence of (mode, duration) segments repeated/looped across `duration`.
+    # Modes: normal, low_load, medium_load, high_load, startup, shutdown, transition
+    - [startup, "10m"]
+    - [normal, "6h"]
+    - [low_load, "2h"]
+    - [normal, "4h"]
+    - [medium_load, "3h"]
+    - [normal, "5h"]
+    - [high_load, "2h"]
+    - [transition, "20m"]
+    - [normal, "4h"]
+    - [shutdown, "10m"]
+
+  anomalies:
+    # Anomalies are injected into an otherwise-normal long dataset. Anomalous
+    # periods should be a small minority of total rows.
+    enabled: true
+    max_anomaly_fraction: 0.08
+    types:
+      - sudden_spike
+      - sudden_drop
+      - gradual_drift
+      - sensor_bias
+      - sensor_scaling
+      - increased_noise
+      - missing_sensor
+      - stuck_sensor
+      - outlier
+      - correlated_multi_sensor
+      - actuator_malfunction
+      - coordinated_perturbation
+      - distribution_shift

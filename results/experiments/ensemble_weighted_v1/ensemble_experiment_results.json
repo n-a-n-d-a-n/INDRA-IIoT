@@ -1,0 +1,92 @@
+{
+  "swat": {
+    "baseline_equal_ensemble": {
+      "roc_auc": 0.8332,
+      "pr_auc": 0.5002,
+      "precision": 0.31,
+      "recall": 0.7615,
+      "f1": 0.4406,
+      "accuracy": 0.7654,
+      "fpr": 0.234,
+      "tp": 41566,
+      "fp": 92512,
+      "tn": 302823,
+      "fn": 13018,
+      "events_detected": 24,
+      "total_events": 35,
+      "event_detection_rate": 0.6857,
+      "median_delay_seconds": 4.0,
+      "mean_delay_seconds": 165.0
+    },
+    "experimental_weighted_ensemble": {
+      "roc_auc": 0.8346,
+      "pr_auc": 0.5233,
+      "precision": 0.1699,
+      "recall": 0.9031,
+      "f1": 0.286,
+      "accuracy": 0.453,
+      "fpr": 0.6091,
+      "tp": 49293,
+      "fp": 240793,
+      "tn": 154542,
+      "fn": 5291,
+      "events_detected": 32,
+      "total_events": 35,
+      "event_detection_rate": 0.9143,
+      "median_delay_seconds": 0.0,
+      "mean_delay_seconds": 19.2
+    },
+    "derived_weights": {
+      "if": 0.65,
+      "dbscan": 0.1,
+      "ae": 0.25,
+      "gmm": 0.0
+    },
+    "threshold_used": 0.55
+  },
+  "wadi": {
+    "baseline_equal_ensemble": {
+      "roc_auc": 0.6358,
+      "pr_auc": 0.1435,
+      "precision": 0.2269,
+      "recall": 0.3275,
+      "f1": 0.268,
+      "accuracy": 0.8967,
+      "fpr": 0.0684,
+      "tp": 3267,
+      "fp": 11133,
+      "tn": 151691,
+      "fn": 6710,
+      "events_detected": 9,
+      "total_events": 14,
+      "event_detection_rate": 0.6429,
+      "median_delay_seconds": 22.0,
+      "mean_delay_seconds": 100.7
+    },
+    "experimental_weighted_ensemble": {
+      "roc_auc": 0.6765,
+      "pr_auc": 0.1619,
+      "precision": 0.0663,
+      "recall": 0.7256,
+      "f1": 0.1215,
+      "accuracy": 0.3941,
+      "fpr": 0.6262,
+      "tp": 7239,
+      "fp": 101957,
+      "tn": 60867,
+      "fn": 2738,
+      "events_detected": 14,
+      "total_events": 14,
+      "event_detection_rate": 1.0,
+      "median_delay_seconds": 0.0,
+      "mean_delay_seconds": 80.4
+    },
+    "derived_weights": {
+      "if": 0.5,
+      "dbscan": 0.15,
+      "ae": 0.2,
+      "gmm": 0.15
+    },
+    "threshold_used": 0.55
+  }
+}

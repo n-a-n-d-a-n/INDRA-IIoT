@@ -1,0 +1,115 @@
+# ==============================================================================
+# INDRA-IIoT — Git Ignore Rules (Option A: Lightweight Reproducible Repository)
+# ==============================================================================
+# Note: Root-anchored paths (leading `/`) ensure source packages such as
+# `src/models/`, `src/data/`, and `src/training/` are never accidentally ignored.
+
+# --- Virtual Environments ---
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# --- Python Caches & Bytecode ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Testing & Coverage Caches ---
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# --- Build & Packaging Artifacts ---
+build/
+dist/
+*.egg-info/
+.eggs/
+*.whl
+
+# --- Operating System & Editor Metadata ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- Archives & OneDrive Dataset Bundles ---
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+OneDrive_*.zip
+
+# --- Environment Secrets, Credentials & Keys ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*
+.streamlit/secrets.toml
+
+# --- Temporary Files, Logs & Local Helpers ---
+*.log
+*.tmp
+*.bak
+*.orig
+/scratch/
+/powershell.cmd
+
+# --- MLflow Local Tracking & Jupyter Checkpoints ---
+mlruns/
+/reports/mlruns/
+.ipynb_checkpoints/
+
+# --- Datasets (Proprietary SWaT/WaDi & Regeneratable Synthetic Data) ---
+/data/raw/swat/*
+!/data/raw/swat/.gitkeep
+/data/raw/wadi/*
+!/data/raw/wadi/.gitkeep
+/data/raw/synthetic/*
+!/data/raw/synthetic/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+*.parquet
+
+# --- Serialized Trained Models & Duplicate Ensemble Artifacts ---
+/models/*
+!/models/.gitkeep
+!/models/README.md
+*.joblib
+*.pt
+*.pth
+*.pkl
+*.onnx
+*.h5
+*.npy
+*.npz
+
+# --- Generated Reports & Restricted / Heavy Benchmark Outputs ---
+/reports/*
+!/reports/.gitkeep
+
+# Exclude record-level scores, local incident logs, dataset timestamps,
+# and dataset-derived channel metadata under results/; preserve lightweight
+# aggregate metrics, confusion matrices, experiment summaries, and manifest.
+/results/**/scores.parquet
+/results/**/incidents.json
+/results/**/scenario_eval.csv
+/results/**/sensor_baselines.json
+/results/**/training_config.json
+/results/**/data_audit.json
+/results/**/data_audit.md
+/results/**/feature_manifest.json
+/results/**/run_summary.md

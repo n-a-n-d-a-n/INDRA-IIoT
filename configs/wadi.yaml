@@ -1,0 +1,23 @@
+# WaDi (WAter DIstribution) dataset ingestion configuration.
+dataset:
+  name: wadi
+  sampling_frequency: "1s"
+  timestamp_column: "timestamp"
+  label_column: "is_anomaly"
+  expected_features: 127
+
+wadi:
+  raw_archive: "OneDrive_2026-10-03.zip"
+  normal_file: "WADI.A2_19 Nov 2019/WADI_14days_new.csv"
+  attack_file: "WADI.A2_19 Nov 2019/WADI_attackdataLABLE.csv"
+  metadata_file: "WADI.A2_19 Nov 2019/table_WADI.pdf"
+  processed_normal: "data/processed/wadi/normal.parquet"
+  processed_attack: "data/processed/wadi/attack.parquet"
+  processed_metadata: "data/processed/wadi/attack_metadata.json"
+
+features:
+  window_size: 60
+  rolling_windows: [10, 30, 60]
+  include_cross_sensor_features: false
+  variance_filter_threshold: 1.0e-6
+  correlation_filter_threshold: 0.98

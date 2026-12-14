@@ -1,0 +1,23 @@
+# SWaT (Secure Water Treatment) dataset ingestion configuration.
+dataset:
+  name: swat
+  sampling_frequency: "1s"
+  timestamp_column: "timestamp"
+  label_column: "is_anomaly"
+  expected_features: 51
+
+swat:
+  raw_archive: "OneDrive_3_10-3-2026.zip"
+  normal_file: "Physical/SWaT_Dataset_Normal_v1.xlsx"
+  attack_file: "Physical/SWaT_Dataset_Attack_v0.xlsx"
+  metadata_file: "List_of_attacks_Final.xlsx"
+  processed_normal: "data/processed/swat/normal.parquet"
+  processed_attack: "data/processed/swat/attack.parquet"
+  processed_metadata: "data/processed/swat/attack_metadata.json"
+
+features:
+  window_size: 60
+  rolling_windows: [10, 30, 60]
+  include_cross_sensor_features: false
+  variance_filter_threshold: 1.0e-6
+  correlation_filter_threshold: 0.98

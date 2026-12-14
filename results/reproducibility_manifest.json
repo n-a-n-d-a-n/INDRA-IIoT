@@ -1,0 +1,201 @@
+{
+  "generated_at": "2026-12-14 18:57:35 UTC",
+  "environment": {
+    "python_version": "3.12.10",
+    "platform": "win32"
+  },
+  "benchmarks": {
+    "swat": {
+      "dataset": "SWaT",
+      "verified_rows": {
+        "normal": 495000,
+        "attack": 449919
+      },
+      "active_features": 40,
+      "models": [
+        {
+          "model": "if",
+          "threshold": 0.999999741735388,
+          "roc_auc": 0.8298,
+          "pr_auc": 0.5183,
+          "f1": 0.6577,
+          "precision": 0.649,
+          "recall": 0.6666,
+          "val_fpr": 0.01,
+          "held_out_fpr": 0.0498,
+          "tp": 36385,
+          "fp": 19677,
+          "tn": 375658,
+          "fn": 18199
+        },
+        {
+          "model": "dbscan",
+          "threshold": 0.010000000009313226,
+          "roc_auc": 0.4967,
+          "pr_auc": 0.121,
+          "f1": 0.0078,
+          "precision": 0.0513,
+          "recall": 0.0042,
+          "val_fpr": 0.01,
+          "held_out_fpr": 0.0108,
+          "tp": 231,
+          "fp": 4269,
+          "tn": 391066,
+          "fn": 54353
+        },
+        {
+          "model": "ae",
+          "threshold": 0.999994695186615,
+          "roc_auc": 0.5948,
+          "pr_auc": 0.1464,
+          "f1": 0.2546,
+          "precision": 0.1471,
+          "recall": 0.9489,
+          "val_fpr": 0.01,
+          "held_out_fpr": 0.76,
+          "tp": 51797,
+          "fp": 300436,
+          "tn": 94899,
+          "fn": 2787
+        },
+        {
+          "model": "gmm",
+          "threshold": 0.0,
+          "roc_auc": 0.5,
+          "pr_auc": 0.1213,
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "val_fpr": 0.0,
+          "held_out_fpr": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "tn": 395335,
+          "fn": 54584
+        },
+        {
+          "model": "ensemble",
+          "threshold": 0.45330294966697693,
+          "roc_auc": 0.8332,
+          "pr_auc": 0.5002,
+          "f1": 0.4406,
+          "precision": 0.31,
+          "recall": 0.7615,
+          "val_fpr": 0.01,
+          "held_out_fpr": 0.234,
+          "tp": 41566,
+          "fp": 92512,
+          "tn": 302823,
+          "fn": 13018
+        }
+      ],
+      "scenarios_evaluated": 31,
+      "scenarios_detected_ensemble": 21,
+      "contiguous_events_total": 35,
+      "contiguous_events_detected_ensemble": 24,
+      "status": "PASS"
+    },
+    "wadi": {
+      "dataset": "WaDi.A2",
+      "verified_rows": {
+        "normal": 784571,
+        "attack": 172801
+      },
+      "active_features": 93,
+      "models": [
+        {
+          "model": "if",
+          "threshold": 0.9999956957648547,
+          "roc_auc": 0.7551,
+          "pr_auc": 0.1703,
+          "f1": 0.1658,
+          "precision": 0.2407,
+          "recall": 0.1264,
+          "val_fpr": 0.01,
+          "held_out_fpr": 0.0244,
+          "tp": 1261,
+          "fp": 3977,
+          "tn": 158847,
+          "fn": 8716
+        },
+        {
+          "model": "dbscan",
+          "threshold": 0.9999999900000002,
+          "roc_auc": 0.5238,
+          "pr_auc": 0.0585,
+          "f1": 0.0978,
+          "precision": 0.054,
+          "recall": 0.5229,
+          "val_fpr": 0.1005,
+          "held_out_fpr": 0.5616,
+          "tp": 5217,
+          "fp": 91442,
+          "tn": 71382,
+          "fn": 4760
+        },
+        {
+          "model": "ae",
+          "threshold": 1.0,
+          "roc_auc": 0.5429,
+          "pr_auc": 0.0616,
+          "f1": 0.1078,
+          "precision": 0.0594,
+          "recall": 0.5792,
+          "val_fpr": 0.1039,
+          "held_out_fpr": 0.5618,
+          "tp": 5779,
+          "fp": 91470,
+          "tn": 71354,
+          "fn": 4198
+        },
+        {
+          "model": "gmm",
+          "threshold": 0.9999999900000002,
+          "roc_auc": 0.5172,
+          "pr_auc": 0.0594,
+          "f1": 0.1061,
+          "precision": 0.0585,
+          "recall": 0.5703,
+          "val_fpr": 0.1029,
+          "held_out_fpr": 0.5623,
+          "tp": 5690,
+          "fp": 91548,
+          "tn": 71276,
+          "fn": 4287
+        },
+        {
+          "model": "ensemble",
+          "threshold": 0.9429209412719239,
+          "roc_auc": 0.6358,
+          "pr_auc": 0.1435,
+          "f1": 0.268,
+          "precision": 0.2269,
+          "recall": 0.3275,
+          "val_fpr": 0.01,
+          "held_out_fpr": 0.0684,
+          "tp": 3267,
+          "fp": 11133,
+          "tn": 151691,
+          "fn": 6710
+        }
+      ],
+      "scenarios_evaluated": 14,
+      "scenarios_detected_ensemble": 10,
+      "contiguous_events_total": 14,
+      "contiguous_events_detected_ensemble": 9,
+      "status": "PASS"
+    },
+    "synthetic": {
+      "dataset": "Synthetic",
+      "verified_rows": 600,
+      "columns": 31,
+      "events": 3,
+      "status": "PASS"
+    }
+  },
+  "verification_summary": {
+    "all_benchmarks_pass": true,
+    "total_models_verified": 10,
+    "exact_metric_matches": 10
+  }
+}
