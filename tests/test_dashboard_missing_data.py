@@ -7,6 +7,7 @@ while Interactive Process Simulator and Telemetry Protocol Stream operate cleanl
 from __future__ import annotations
 
 import os
+from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
@@ -98,7 +99,8 @@ def test_wadi_views_graceful_missing_data(monkeypatch, tmp_path):
 
 def test_simulator_and_protocol_modes_startup_without_datasets():
     """Verify default Interactive Simulator and Telemetry Protocol Stream load cleanly via AppTest."""
-    at = AppTest.from_file("dashboard/app.py", default_timeout=60).run()
+    script = Path(__file__).resolve().parents[1] / "dashboard" / "app.py"
+    at = AppTest.from_file(str(script), default_timeout=60).run()
     assert len(at.exception) == 0
 
     at.radio[0].set_value("⚡ Telemetry Protocol Stream").run()
