@@ -1,5 +1,7 @@
 # INDRA-IIoT
 
+[![Project checks](https://github.com/n-a-n-d-a-n/INDRA-IIoT/actions/workflows/checks.yml/badge.svg)](https://github.com/n-a-n-d-a-n/INDRA-IIoT/actions/workflows/checks.yml)
+
 **Intelligent Networked Detection & Resilient Analytics for Industrial IoT**
 
 INDRA-IIoT is a machine learning project for monitoring water treatment and distribution systems. It learns from normal operating data, flags unusual sensor readings and helps a reviewer investigate what changed.
@@ -169,6 +171,14 @@ python -m scripts.eda_report --data data/raw/synthetic/synthetic_dataset.parquet
 ```
 
 ## Run tests
+
+[GitHub Actions](.github/workflows/checks.yml) runs the public suite with Python 3.12 and CPU PyTorch on Ubuntu. Start with the simulator tests if you have no benchmark files. The skip summary lists the missing local inputs for each data-dependent check.
+
+```sh
+python -m pytest tests/test_live_simulator.py tests/test_online_detector.py -q
+```
+
+For the full suite or a specific group, use these commands from the repository root.
 
 ```sh
 python -m pytest tests/ -q -rs
